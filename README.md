@@ -8,13 +8,13 @@ Each instruction is stored with a tribit (yes, 3 bits), so there is a limit of 8
 Since they are stored in tribits, they don't align properly with hexadecimal. You're welcome
 |Instruction Number|Description|
 |-|-|
-|NUL|Moves the byte pointer left|
-|SOH|Sets everything back to 0 and resets the byte pointer|
-|STX|Moves the byte pointer right|
-|EOT|Writes 1 byte into the byte pointed at|
-|BEL|Wakes up Layer 2 at the byte pointed at|
+|000|Moves the byte pointer left|
+|001|Sets everything back to 0 and resets the byte pointer|
+|010|Moves the byte pointer right|
+|100|Writes 1 byte into the byte pointed at|
+|111|Wakes up Layer 2 at the byte pointed at|
 
-No one talks about where ETX, ENQ and ACK went
+No one talks about where 011, 101 and 110 went
 ## Layer 2
 Layer 2 is like a stack-based virtual machine, except its only purpose is to write code for Layer 1. See where this is going?
 Oh, and also the stack is only 7 bytes
