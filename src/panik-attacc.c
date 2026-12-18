@@ -1,6 +1,6 @@
 #include <setjmp.h>
 
 void panik_attacc(const char *str) {
-    // GOODBYE
+    // I warned you
     longjmp(*(jmp_buf *)str, 0);
 }

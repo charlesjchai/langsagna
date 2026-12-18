@@ -1,32 +1,27 @@
-use std::{cell::RefCell, panic};
+mod layer_1;
+mod panik_attacc;
 
-use colored::Colorize;
-
-// HAHAHAHAHAHAH
-unsafe extern "C" {
-    fn panik_attacc(str: *const std::ffi::c_char) -> !;
-}
-thread_local! {
-    static ERR_MSG: RefCell<String> = const { RefCell::new(String::new()) };
-}
-fn set_err_msg(msg: &str) {
-    ERR_MSG.with_borrow_mut(|s| {
-        s.replace_range(.., msg);
-    });
-}
+use crate::{layer_1::Layer1VM, panik_attacc::prepare_panik};
 
 fn main() {
-    panic::set_hook(Box::new(|_| {
-        ERR_MSG.with_borrow(|msg| unsafe {
-            eprintln!("{0}PANIK{0}: {1}", "<!>".red(), msg);
-            panik_attacc(
-                std::ffi::CString::new(msg as &str)
-                    .unwrap_unchecked()
-                    .as_ptr(),
-            );
-        });
-    }));
-    println!("HEY THERE");
-    set_err_msg("WHAT THE HEK");
-    panic!();
+    prepare_panik();
+    let mut l1_vm = Layer1VM::new(
+        [
+            
+            // Exit
+            false, true, false, false, false, false, false, false,
+            false, false, false, false,
+        ]
+        .into_iter()
+        .collect(),
+    );
+    loop {
+        unsafe {
+            if l1_vm.clock() {
+                println!("{}", l1_vm.r0);
+                break;
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_secs(1));
+    }
 }
